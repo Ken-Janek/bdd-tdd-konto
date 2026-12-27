@@ -5,46 +5,46 @@ from src.konto import Konto
 
 # Koonda konto testid ühte klassi.
 class KontoTest(TestCase):
-    #     Kontrolli uue konto jääki.
+    # Kontrolli uue konto jääki.
     def test_uus_konto(self):
-        #         Loo konto.
+        # Loo konto.
         konto = Konto()
-        #         Kontrolli, et kontol pole raha.
+        # Kontrolli, et kontol pole raha.
         self.assertEqual(konto.jaak(), 0)
 
-    #     Kontrolli järjestikuseid sissemakseid.
+    # Kontrolli järjestikuseid sissemakseid.
     def test_sissemaksed(self):
-        #         Loo konto.
+        # Loo konto.
         konto = Konto()
-        #         Lisa 20 eurot.
+        # Lisa 20 eurot.
         konto.sissemakse(20)
-        #         Lisa veel 30 eurot.
+        # Lisa veel 30 eurot.
         konto.sissemakse(30)
-        #         Kontrolli kogusummat.
+        # Kontrolli kogusummat.
         self.assertEqual(konto.jaak(), 50)
 
-    #     Kontrolli osalist väljamakset.
+    # Kontrolli osalist väljamakset.
     def test_valjamakse(self):
-        #         Loo konto.
+        # Loo konto.
         konto = Konto()
-        #         Lisa 50 eurot.
+        # Lisa 50 eurot.
         konto.sissemakse(50)
-        #         Võta välja 20 eurot.
+        # Võta välja 20 eurot.
         konto.valjamakse(20)
-        #         Kontrolli allesjäänud raha.
+        # Kontrolli allesjäänud raha.
         self.assertEqual(konto.jaak(), 30)
 
-    #     Kontrolli liiga suurt väljamakset.
+    # Kontrolli liiga suurt väljamakset.
     def test_saldo_ei_kata(self):
-        #         Loo konto.
+        # Loo konto.
         konto = Konto()
-        #         Lisa 20 eurot.
+        # Lisa 20 eurot.
         konto.sissemakse(20)
-        #         Oota kindla sõnumiga viga.
+        # Oota kindla sõnumiga viga.
         with self.assertRaisesRegex(ValueError, "^Saldo ei kata$"):
-            #             Proovi võtta välja 30 eurot.
+            # Proovi võtta välja 30 eurot.
             konto.valjamakse(30)
-        #         Kontrolli, et raha jäi kontole.
+        # Kontrolli, et raha jäi kontole.
         self.assertEqual(konto.jaak(), 20)
 
     # Kontrolli mõlema tehingu keelatud summasid.
