@@ -11,3 +11,14 @@ class KontoTest(TestCase):
         konto = Konto()
         #         Kontrolli, et kontol pole raha.
         self.assertEqual(konto.jaak(), 0)
+
+    #     Kontrolli järjestikuseid sissemakseid.
+    def test_sissemaksed(self):
+        #         Loo konto.
+        konto = Konto()
+        #         Lisa 20 eurot.
+        konto.sissemakse(20)
+        #         Lisa veel 30 eurot.
+        konto.sissemakse(30)
+        #         Kontrolli kogusummat.
+        self.assertEqual(konto.jaak(), 50)

@@ -23,3 +23,17 @@ def kusi_jaaki(context):
 def kontrolli_vastust(context, summa):
     #     Võrdle vastust oodatud summaga.
     assert context.vastus == summa
+
+# Loe sissemakse summa.
+@when("maksan sisse {summa:d} €")
+# Kirjelda sissemakset.
+def maksa_sisse(context, summa):
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
+
+# Loe oodatud jääk.
+@then("konto jääk on {summa:d} €")
+# Kirjelda jäägi kontrolli.
+def kontrolli_jaaki(context, summa):
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
