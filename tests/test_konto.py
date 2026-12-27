@@ -22,3 +22,14 @@ class KontoTest(TestCase):
         konto.sissemakse(30)
         #         Kontrolli kogusummat.
         self.assertEqual(konto.jaak(), 50)
+
+    #     Kontrolli osalist väljamakset.
+    def test_valjamakse(self):
+        #         Loo konto.
+        konto = Konto()
+        #         Lisa 50 eurot.
+        konto.sissemakse(50)
+        #         Võta välja 20 eurot.
+        konto.valjamakse(20)
+        #         Kontrolli allesjäänud raha.
+        self.assertEqual(konto.jaak(), 30)

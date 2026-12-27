@@ -37,3 +37,19 @@ def maksa_sisse(context, summa):
 def kontrolli_jaaki(context, summa):
     #     Kontrolli konto tegelikku jääki.
     assert context.konto.jaak() == summa
+
+# Loe algsaldo.
+@given("kontol on {summa:d} €")
+# Valmista ette rahaga konto.
+def loo_rahaga_konto(context, summa):
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
+
+# Loe väljamakse summa.
+@when("võtan välja {summa:d} €")
+# Kirjelda väljamakset.
+def vota_valja(context, summa):
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
