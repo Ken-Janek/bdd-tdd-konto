@@ -1,24 +1,25 @@
 # Impordi sammude tähised.
 from behave import given, when, then
-# Impordi konto klass hiljem.
+# Impordi konto klass.
+from src.konto import Konto
 
 # Määra konto avamise samm.
 @given("avan uue konto")
 # Kirjelda konto avamist.
 def ava_konto(context):
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
+    #     Loo stsenaariumi jaoks uus konto.
+    context.konto = Konto()
 
 # Määra jäägi küsimise samm.
 @when("küsin jääki")
 # Kirjelda jäägi küsimist.
 def kusi_jaaki(context):
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
+    #     Salvesta küsitud jääk.
+    context.vastus = context.konto.jaak()
 
 # Loe sammust oodatud summa.
 @then("vastus on {summa:d} €")
 # Kirjelda vastuse kontrolli.
 def kontrolli_vastust(context, summa):
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
+    #     Võrdle vastust oodatud summaga.
+    assert context.vastus == summa
