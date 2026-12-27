@@ -28,12 +28,12 @@ def kontrolli_vastust(context, summa):
 @when("maksan sisse {summa:d} €")
 # Kirjelda sissemakset.
 def maksa_sisse(context, summa):
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
+    #     Lisa raha kontole.
+    context.konto.sissemakse(summa)
 
 # Loe oodatud jääk.
 @then("konto jääk on {summa:d} €")
 # Kirjelda jäägi kontrolli.
 def kontrolli_jaaki(context, summa):
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
+    #     Kontrolli konto tegelikku jääki.
+    assert context.konto.jaak() == summa

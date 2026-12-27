@@ -9,3 +9,8 @@ class Konto:
     def jaak(self):
         #         Tagasta praegune saldo.
         return self._saldo
+
+    #     Võta vastu sissemakse.
+    def sissemakse(self, summa):
+        #         Suurenda saldot makstud summa võrra.
+        self._saldo += summa
