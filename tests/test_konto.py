@@ -33,3 +33,16 @@ class KontoTest(TestCase):
         konto.valjamakse(20)
         #         Kontrolli allesjäänud raha.
         self.assertEqual(konto.jaak(), 30)
+
+    #     Kontrolli liiga suurt väljamakset.
+    def test_saldo_ei_kata(self):
+        #         Loo konto.
+        konto = Konto()
+        #         Lisa 20 eurot.
+        konto.sissemakse(20)
+        #         Oota kindla sõnumiga viga.
+        with self.assertRaisesRegex(ValueError, "^Saldo ei kata$"):
+            #             Proovi võtta välja 30 eurot.
+            konto.valjamakse(30)
+        #         Kontrolli, et raha jäi kontole.
+        self.assertEqual(konto.jaak(), 20)

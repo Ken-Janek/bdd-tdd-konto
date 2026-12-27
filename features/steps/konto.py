@@ -53,3 +53,25 @@ def loo_rahaga_konto(context, summa):
 def vota_valja(context, summa):
     #     Võta raha kontolt välja.
     context.konto.valjamakse(summa)
+
+# Loe soovitud väljamakse.
+@when("proovin välja võtta {summa:d} €")
+# Kirjelda väljamakse katset.
+def proovi_valjamakset(context, summa):
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
+
+# Loe oodatud veateade.
+@then('veateade on "{teade}"')
+# Kirjelda veateate kontrolli.
+def kontrolli_viga(context, teade):
+    # Märgi samm pooleliolevaks.
+    raise NotImplementedError()
