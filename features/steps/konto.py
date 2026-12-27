@@ -42,14 +42,14 @@ def kontrolli_jaaki(context, summa):
 @given("kontol on {summa:d} €")
 # Valmista ette rahaga konto.
 def loo_rahaga_konto(context, summa):
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
+    #     Ava konto.
+    ava_konto(context)
+    #     Kanna algsumma kontole.
+    context.konto.sissemakse(summa)
 
 # Loe väljamakse summa.
 @when("võtan välja {summa:d} €")
 # Kirjelda väljamakset.
 def vota_valja(context, summa):
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
+    #     Võta raha kontolt välja.
+    context.konto.valjamakse(summa)

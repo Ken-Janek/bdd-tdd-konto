@@ -14,3 +14,8 @@ class Konto:
     def sissemakse(self, summa):
         #         Suurenda saldot makstud summa võrra.
         self._saldo += summa
+
+    #     Töötle väljamakset.
+    def valjamakse(self, summa):
+        #         Vähenda saldot väljamakse võrra.
+        self._saldo -= summa
