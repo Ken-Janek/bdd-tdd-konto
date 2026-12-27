@@ -46,3 +46,18 @@ class KontoTest(TestCase):
             konto.valjamakse(30)
         #         Kontrolli, et raha jäi kontole.
         self.assertEqual(konto.jaak(), 20)
+
+    # Kontrolli mõlema tehingu keelatud summasid.
+    def test_vigane_summa(self):
+        # Loo konto.
+        konto = Konto()
+        # Kontrolli mõlemat tehingut.
+        for tehing in (konto.sissemakse, konto.valjamakse):
+            # Proovi nulli, negatiivset summat ja murdarvu.
+            for summa in (0, -1, 1.5):
+                # Oota vigase summa teadet.
+                with self.assertRaisesRegex(ValueError, "Sisesta positiivne täisarv"):
+                    # Proovi vigast tehingut.
+                    tehing(summa)
+                # Kontrolli, et saldo ei muutunud.
+                self.assertEqual(konto.jaak(), 0)
