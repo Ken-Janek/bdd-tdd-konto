@@ -58,20 +58,20 @@ def vota_valja(context, summa):
 @when("proovin välja võtta {summa:d} €")
 # Kirjelda väljamakse katset.
 def proovi_valjamakset(context, summa):
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
+    #     Alusta ilma veateateta.
+    context.viga = None
+    #     Proovi raha välja võtta.
+    try:
+        #         Kutsu välja konto meetod.
+        context.konto.valjamakse(summa)
+    #     Püüa kinni tehingu viga.
+    except ValueError as viga:
+        #         Jäta teade kontrollimiseks meelde.
+        context.viga = str(viga)
 
 # Loe oodatud veateade.
 @then('veateade on "{teade}"')
 # Kirjelda veateate kontrolli.
 def kontrolli_viga(context, teade):
-    # Märgi samm pooleliolevaks.
-    raise NotImplementedError()
+    #     Võrdle veateateid.
+    assert context.viga == teade

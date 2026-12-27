@@ -17,5 +17,9 @@ class Konto:
 
     #     Töötle väljamakset.
     def valjamakse(self, summa):
+        #         Kontrolli, kas kontol on piisavalt raha.
+        if summa > self._saldo:
+            #             Peata tehing ja selgita põhjust.
+            raise ValueError("Saldo ei kata")
         #         Vähenda saldot väljamakse võrra.
         self._saldo -= summa
